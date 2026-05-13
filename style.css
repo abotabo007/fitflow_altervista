@@ -1,0 +1,278 @@
+
+/* 1. CSS VARIABLES  */
+:root {
+  --primary-color:   #2e7d32;
+  --secondary-color: #4caf50;
+  --accent-color:    #ff9800;
+  --text-dark:       #333333;
+  --text-light:      #ffffff;
+  --bg-light:        #ffffff;
+  --bg-alt:          #f4f4f4;
+  --shadow:          0 4px 6px rgba(0,0,0,0.1);
+  --radius:          8px;
+
+  /* Bootstrap override tokens */
+  --bs-primary:       #2e7d32;
+  --bs-primary-rgb:   46,125,50;
+  --bs-link-color:    #2e7d32;
+}
+
+/* Assicura che l'altezza occupi tutto lo schermo */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* Trasforma il body in un contenitore Flex verticale */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Il tag main si espande per occupare tutto lo spazio disponibile, 
+   spingendo il footer in fondo */
+main {
+    flex: 1 0 auto;
+}
+
+/* Opzionale: aggiungi un padding interno per non far 
+   attaccare il contenuto ai bordi dello schermo */
+section {
+    padding: 60px 0;
+}
+
+/* 2. RESET / BASE */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  padding-top: 70px; /* offset navbar fixed */
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* 3. NAVBAR */
+.ff-navbar {
+  background-color: var(--bg-light) !important;
+  box-shadow: var(--shadow);
+  padding: 12px 0;
+}
+
+.ff-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary-color) !important;
+}
+
+.ff-navbar .nav-link {
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: color .3s;
+  padding: .5rem .75rem;
+}
+
+.ff-navbar .nav-link:hover,
+.ff-navbar .nav-link.active {
+  color: var(--primary-color);
+}
+
+/* Badge carrello */
+.ff-badge { background-color: var(--accent-color); font-size: .65rem; }
+
+/* 4. BUTTONS */
+.ff-btn, .btn-primary {
+  display: inline-block;
+  background-color: var(--primary-color) !important;
+  color: var(--text-light) !important;
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  border: 2px solid var(--primary-color) !important;
+  transition: background .3s, color .3s;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+}
+.ff-btn:hover, .btn-primary:hover {
+  background-color: var(--secondary-color) !important;
+  border-color: var(--secondary-color) !important;
+}
+
+.ff-btn-accent {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: var(--text-light) !important;
+}
+.ff-btn-accent:hover { opacity: .9; }
+
+.ff-btn-outline {
+  background-color: transparent !important;
+  border: 2px solid var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  padding: 8px 20px;
+  border-radius: var(--radius);
+  transition: all .3s;
+}
+.ff-btn-outline:hover {
+  background-color: var(--primary-color) !important;
+  color: var(--text-light) !important;
+}
+
+/* 5. SECTION */
+section { padding: 60px 0; }
+
+.section-title {
+  font-size: 40px;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.bg-alt { background-color: var(--bg-alt); }
+
+/* 6. CARDS (prodotti) */
+.ff-card {
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .3s;
+  display: flex;
+  flex-direction: column;
+  border: none !important;
+}
+.ff-card:hover { transform: translateY(-5px); }
+
+.ff-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.ff-card .card-body { padding: 24px; flex-grow: 1; }
+.ff-card .card-title { font-size: 20px; color: var(--text-dark); }
+
+/* Intensity badges */
+.intensity {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+.intensity.bassa { background-color: #e8f5e9; color: #2e7d32; }
+.intensity.media { background-color: #fff3e0; color: #e65100; }
+.intensity.alta  { background-color: #ffebee; color: #c62828; }
+
+/* 7. HERO ARTICLE */
+.hero-article {
+  background: #fff;
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 8. SLIDER */
+.ff-slider .carousel-item img {
+  height: 480px;
+  object-fit: cover;
+  border-radius: 0;
+}
+.ff-slider .carousel-caption {
+  background: rgba(0,0,0,.45);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(40%) sepia(80%) saturate(400%) hue-rotate(90deg);
+}
+.carousel-indicators [data-bs-target] {
+  background-color: var(--secondary-color);
+}
+
+/* 9. FORMS */
+.form-box {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--bg-light);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 .2rem rgba(76,175,80,.25);
+}
+
+/* 10. FOOTER */
+.ff-footer {
+  background-color: var(--text-dark);
+  color: var(--text-light);
+  padding: 48px 0 24px;
+}
+.ff-footer-link {
+  color: rgba(255,255,255,.7);
+  display: block;
+  margin-bottom: 4px;
+  transition: color .3s;
+}
+.ff-footer-link:hover { color: var(--accent-color); }
+
+/* 11. ALERTS */
+.alert-fitflow {
+  border-left: 4px solid var(--primary-color);
+  background: #e8f5e9;
+  color: var(--primary-color);
+}
+/* CHI SIAMO */
+.about-img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-title {
+  color: var(--primary-color);
+}
+
+.instructor-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+/* 12. AREA RISERVATA / PROFILO */
+.profile-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  padding: 40px;
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+}
+
+/* 13. ADMIN - tabelle */
+.table-fitflow thead {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* 14. PREZZO */
+.ff-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* 15. CARRELLO */
+.cart-item-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}

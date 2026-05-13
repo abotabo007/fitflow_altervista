@@ -1,0 +1,34 @@
+# FitFlow - AlterVista .htaccess
+# AlterVista richiede questo file nella root del sito
+
+Options -Indexes
+
+# Charset
+AddDefaultCharset UTF-8
+
+# Proteggi la cartella includes da accesso diretto
+<FilesMatch "\.(php)$">
+  # PHP è gestito da AlterVista automaticamente
+</FilesMatch>
+
+# Blocca accesso diretto alla cartella includes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Blocca accesso diretto a includes/
+  RewriteRule ^includes/ - [F,L]
+
+  # Redirect HTTP → HTTPS (decommenta se hai SSL attivo su AlterVista)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Header sicurezza
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Errori personalizzati
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
